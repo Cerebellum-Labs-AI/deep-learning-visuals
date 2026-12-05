@@ -4,6 +4,7 @@ import { Line, Rect } from "../sketch/primitives";
 import { threadPath } from "../sketch/path";
 import { hash, rng } from "../sketch/rng";
 import { stroke, type Tone } from "../theme";
+import { Cells } from "./Cells";
 import { Registers, SharedMemory } from "./memory";
 import { fade, PartLabel, type PartProps } from "./part";
 
@@ -106,6 +107,17 @@ export function TensorCore({ box: b, label = "Tensor core", detail, labelAt = "b
   );
 }
 
+/** CUDA cores: the general-purpose arithmetic units, one small box each. */
+export function CudaCores({ box: b, label = "CUDA cores", detail, labelAt = "below", faded, bold, seed, rows: r = 2, cols: c = 16 }: PartProps & { rows?: number; cols?: number }) {
+  return (
+    <g opacity={fade(faded)} className="dlv-fade">
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} fill="var(--dlv-brown-wash)" />
+      <Cells box={b} rows={r} cols={c} tone="brown" weight={bold ? 2 : 1.1} seed={seed} />
+      <PartLabel box={b} label={label} detail={detail} labelAt={labelAt} />
+    </g>
+  );
+}
+
 /** A warp scheduler: picks which warp runs next on its part of the SM. */
 export function WarpScheduler({ box: b, label = "Warp scheduler", detail, labelAt = "below", faded, bold, seed }: PartProps) {
   return (
@@ -118,14 +130,14 @@ export function WarpScheduler({ box: b, label = "Warp scheduler", detail, labelA
 }
 
 export type SmProps = PartProps & {
-  /** Quadrants drawn. Hopper has four, each with its own scheduler, registers and tensor core. */
+  /** Quadrants drawn. Hopper has four, each with its own scheduler, registers, CUDA cores and tensor core. */
   quadrants?: number;
   /** Name the pieces inside. */
   annotate?: boolean;
   /** A size or note for the shared memory, shown when annotated. */
   sharedDetail?: ReactNode;
   /** Fade back everything but one kind of piece. */
-  focus?: "shared" | "registers" | "tensor" | "scheduler";
+  focus?: "shared" | "registers" | "cores" | "tensor" | "scheduler";
 };
 
 /** A streaming multiprocessor: shared memory on top, and under it the quadrants that run warps. */
@@ -139,11 +151,13 @@ export function Sm({ box: b, label = "Streaming multiprocessor", detail, labelAt
       <Rect box={b} tone="ink" fill="paper" bold={bold} seed={seed} />
       <SharedMemory box={shared} label={annotate ? "Shared memory / L1" : null} detail={annotate ? sharedDetail : undefined} labelAt="above" faded={off("shared")} seed={seed} />
       {quads.map((q, i) => {
-        const [sched, regs, tc] = rows(q, [1, 0.7, 1.3], 7);
+        // 128 CUDA cores per SM, drawn as 32 to a quadrant
+        const [sched, regs, cores, tc] = rows(q, [1, 0.7, 0.7, 1.2], 7);
         return (
           <g key={i}>
             <WarpScheduler box={sched} label={null} faded={off("scheduler")} seed={i} />
             <Registers box={regs} label={null} cols={8} rows={2} faded={off("registers")} seed={i} />
+            <CudaCores box={cores} label={null} faded={off("cores")} seed={i} />
             <TensorCore box={tc} label={null} faded={off("tensor")} seed={i} />
           </g>
         );

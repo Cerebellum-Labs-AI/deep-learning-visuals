@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { type Box, box, edge } from "../layout";
-import { TensorCore } from "../parts/compute";
+import { CudaCores, TensorCore } from "../parts/compute";
 import { Flow } from "../parts/data";
 import { Hbm, L2Cache, Registers, SharedMemory } from "../parts/memory";
 import { Figure, type FigureProps } from "../sketch/Figure";
@@ -34,10 +34,13 @@ export function MemoryLadder({ caption, theme }: { caption?: ReactNode; theme?: 
       height={400}
       theme={theme}
       caption={caption}
-      alt="The H100's memory levels drawn as a ladder, with widths on a log scale. Registers: 256 KB per SM. Shared memory and L1: 256 KB per SM, about 33 TB/s. L2 cache: 50 MB, 12 TB/s. HBM3: 80 GB, 3.35 TB/s. Each level further from the tensor cores is larger and has less bandwidth."
+      alt="The H100's memory levels drawn as a ladder, with widths on a log scale. Registers: 256 KB per SM. Shared memory and L1: 256 KB per SM, about 33 TB/s. L2 cache: 50 MB, 12 TB/s. HBM3: 80 GB, 3.35 TB/s. Each level further from the cores is larger and has less bandwidth."
     >
       <TensorCore box={tc} label={null} />
-      {rung(tc, "Tensor core", "4 per SM")}
+      <CudaCores box={box(tc.x + tc.w + 14, tc.y + 6, 120, 28)} label={null} />
+      {rung(tc, "Cores", "per SM")}
+      <Label at={{ x: tc.x + tc.w + 148, y: tc.y + 18 }} text="4 tensor" kind="num" />
+      <Label at={{ x: tc.x + tc.w + 148, y: tc.y + 32 }} text="128 CUDA" kind="num" />
       <Line from={edge(tc, "bottom", 0.5, 6)} to={{ x: left + 28, y: regs.y - 7 }} tone="brown" weight={1.2} />
 
       <Registers box={regs} label={null} cols={8} rows={2} />
@@ -52,8 +55,8 @@ export function MemoryLadder({ caption, theme }: { caption?: ReactNode; theme?: 
       <Hbm box={hbm} label={null} layers={4} />
       {rung(hbm, "HBM3", "whole GPU", "80 GB", "3.35 TB/s")}
 
-      <Label at={{ x: 440, y: 58 }} text={["closer to the arithmetic:", "smaller, and faster to reach"]} kind="note" />
-      <Label at={{ x: 440, y: 150 }} text={["widths are on a log scale:", "L2 holds about 200 SMs' worth", "of shared memory, and HBM", "holds 1,600 L2s"]} kind="note" tone="muted" />
+      <Label at={{ x: 480, y: 122 }} text={["closer to the arithmetic:", "smaller, and faster to reach"]} kind="note" />
+      <Label at={{ x: 480, y: 196 }} text={["widths are on a log scale:", "L2 holds about 200 SMs' worth", "of shared memory, and HBM", "holds 1,600 L2s"]} kind="note" tone="muted" />
     </Figure>
   );
 }

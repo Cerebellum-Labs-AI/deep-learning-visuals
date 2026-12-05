@@ -11,7 +11,7 @@ export { Steps, type Step } from "./controls/Steps";
 export { PartLabel, type PartProps } from "./parts/part";
 export { Cells, type CellMark, type CellsProps } from "./parts/Cells";
 export { Hbm, L2Cache, Registers, SharedMemory, Store } from "./parts/memory";
-export { LaunchGrid, Sm, SmArray, TensorCore, ThreadBlock, Threads, Warp, WarpScheduler } from "./parts/compute";
+export { CudaCores, LaunchGrid, Sm, SmArray, TensorCore, ThreadBlock, Threads, Warp, WarpScheduler } from "./parts/compute";
 export { Flow, Matrix } from "./parts/data";
 
 export { H100Map } from "./figures/H100Map";
