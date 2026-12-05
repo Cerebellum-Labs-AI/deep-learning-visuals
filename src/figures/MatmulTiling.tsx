@@ -32,7 +32,7 @@ export function MatmulTiling({ caption, theme }: { caption?: ReactNode; theme?: 
   const hbm = box(28, 50, 204, 150);
   const a = box(46, 90, 80, 80);
   const b = box(134, 90, 80, 80);
-  const smem = box(326, 86, 134, 78);
+  const smem = box(326, 104, 134, 78);
   const regs = box(520, 62, 172, 22);
   const thread = box(520, 106, 22, 94);
   const c = box(566, 106, 96, 96);
@@ -88,7 +88,7 @@ export function MatmulTiling({ caption, theme }: { caption?: ReactNode; theme?: 
           <Flow from={edge(smem, "right", 0.3, 8)} to={{ x: regs.x - 8, y: regs.y + regs.h / 2 + 4 }} speed="fast" weight={at === 1 ? 3 : at === 2 ? 2.2 : 1.4} />
         </g>
       ) : (
-        <Flow from={edge(hbm, "right", 0.2, 8)} to={{ x: regs.x - 8, y: regs.y + regs.h / 2 }} speed="slow" weight={3} label="every operand, every time" labelOffset={{ x: 0, y: -14 }} />
+        <Flow from={edge(hbm, "right", 0.1, 8)} to={{ x: regs.x - 8, y: regs.y + regs.h / 2 }} speed="slow" weight={3} label="every operand, every time" labelOffset={{ x: 0, y: -14 }} />
       )}
 
       <Label at={{ x: 28, y: 258 }} text="Loads per element of C" kind="title" />

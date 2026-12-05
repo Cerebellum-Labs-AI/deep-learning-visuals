@@ -69,15 +69,17 @@ another or leaves the frame. Add each new figure to the list in `playground/main
 
 ## Using it from a site
 
-The package ships its TypeScript source; there is no build step. Depend on a commit, and let the site compile it:
+The package ships its TypeScript source; there is no build step. Depend on a commit by its tarball, which installs
+anywhere without git or SSH, and let the site compile it:
 
 ```json
-"deep-learning-visuals": "git+https://github.com/Cerebellum-Labs-AI/deep-learning-visuals.git#<commit>"
+"deep-learning-visuals": "https://codeload.github.com/Cerebellum-Labs-AI/deep-learning-visuals/tar.gz/<commit>"
 ```
 
 In Next.js add `transpilePackages: ["deep-learning-visuals"]` to the config. To try a local change in a site before
 pushing, run `npm install /path/to/deep-learning-visuals` there, and put the pinned line back before committing.
-After pushing here, update the commit in the site's `package.json` and reinstall.
+After pushing here, install the new commit in the site with
+`npm install "deep-learning-visuals@https://codeload.github.com/Cerebellum-Labs-AI/deep-learning-visuals/tar.gz/<commit>"`.
 
 A site can restyle figures by setting the `--dlv-*` variables on `.dlv` (see `src/theme.ts`), for instance
 `--dlv-font-note` to its own serif.
