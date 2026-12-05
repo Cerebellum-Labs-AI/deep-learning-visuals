@@ -10,7 +10,7 @@ Three layers. Each only uses the ones above it.
 
 | Layer | Folder | What is in it |
 |---|---|---|
-| Marks | `src/sketch` | `Figure`, `Line`, `Rect`, `Hatch`, `Arrow`, `Label`, `Dim`, `Callout`. The drawn look lives here and nowhere else. |
+| Marks | `src/sketch` | `Figure`, `Line`, `Rect`, `Hatch`, `Arrow`, `Label`, `Code`, `Dim`, `Callout`. The drawn look lives here and nowhere else. |
 | Parts | `src/parts` | One real thing each: `Hbm`, `L2Cache`, `SharedMemory`, `Registers`, `TensorCore`, `CudaCores`, `Sm`, `Warp`, `ThreadBlock`, `Matrix`, `Flow`, and so on. |
 | Figures | `src/figures` | A finished drawing for a post, composed from parts: `H100Map`, `MatmulTiling`, `FusedSoftmax`. |
 

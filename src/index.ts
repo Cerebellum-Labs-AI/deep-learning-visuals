@@ -15,6 +15,7 @@ export type { SmPiece, SmProps } from "./parts/compute";
 export { CudaCores, LaunchGrid, Sm, SmArray, TensorCore, ThreadBlock, Threads, Warp, WarpScheduler } from "./parts/compute";
 export { Flow, Matrix } from "./parts/data";
 
+export { VectorAdd } from "./figures/VectorAdd";
 export { H100Map } from "./figures/H100Map";
 export { MemoryLadder } from "./figures/MemoryLadder";
 export { KernelAnatomy } from "./figures/KernelAnatomy";

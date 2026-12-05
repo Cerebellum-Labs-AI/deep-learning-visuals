@@ -156,6 +156,19 @@ export function Label({ at, text, kind = "label", tone = "ink", anchor = "start"
   );
 }
 
+/** Lines of code, set in the mono face with their spacing kept. `faded` picks lines to hold back. */
+export function Code({ at, lines, size = 10.5, tone = "ink", faded, opacity }: { at: Point; lines: string[]; size?: number; tone?: Tone; faded?: (line: number) => boolean; opacity?: number }) {
+  return (
+    <g opacity={opacity} className="dlv-fade">
+      {lines.map((line, i) => (
+        <text key={i} x={at.x} y={at.y + i * size * 1.5} className="dlv-num" fontSize={size} fontWeight={500} opacity={faded?.(i) ? 0.45 : 1} style={{ fill: stroke[tone], whiteSpace: "pre" }}>
+          {line}
+        </text>
+      ))}
+    </g>
+  );
+}
+
 /** A dimension line: ticks at both ends and a label in the middle, as on a drawing. */
 export function Dim({ from, to, text, tone = "muted", offset = 0, kind = "num" }: { from: Point; to: Point; text: ReactNode; tone?: Tone; offset?: number; kind?: LabelKind }) {
   const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
