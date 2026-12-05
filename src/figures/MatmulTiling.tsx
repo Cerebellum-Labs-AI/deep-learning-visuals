@@ -26,7 +26,7 @@ const steps: Step[] = [
 ];
 
 /** A matrix multiply moving its data closer to the arithmetic, one step at a time. */
-export function MatmulTiling({ caption, theme }: { caption?: ReactNode; theme?: FigureProps["theme"] }) {
+export function MatmulTiling({ caption, theme, notes }: { caption?: ReactNode; theme?: FigureProps["theme"]; /** The text under each step, in order, to replace the built-in wording. */ notes?: ReactNode[] }) {
   const [at, setAt] = useState(0);
   const now = loads[at];
   const hbm = box(28, 50, 204, 150);
@@ -60,7 +60,7 @@ export function MatmulTiling({ caption, theme }: { caption?: ReactNode; theme?: 
       height={336}
       theme={theme}
       caption={caption}
-      controls={<Steps steps={steps} at={at} onChange={setAt} name="Optimization" />}
+      controls={<Steps steps={steps.map((s, i) => ({ ...s, note: notes?.[i] ?? s.note }))} at={at} onChange={setAt} name="Optimization" />}
       alt={`Matrix multiply, step ${at + 1} of 4: ${steps[at].label}. Loads per element of C: ${now.g} from HBM and ${now.s} from shared memory. Each thread computes ${now.results} element${now.results > 1 ? "s" : ""}.`}
     >
       <Hbm box={hbm} detail="A, B, C" layers={1} hatch={false} />

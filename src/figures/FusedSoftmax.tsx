@@ -22,7 +22,7 @@ const steps: Step[] = [
 const ops = ["max", "x − max", "exp", "sum", "÷ sum"];
 
 /** Softmax as five kernels and as one: the arithmetic is the same, the trips to HBM are not. */
-export function FusedSoftmax({ caption, theme }: { caption?: ReactNode; theme?: FigureProps["theme"] }) {
+export function FusedSoftmax({ caption, theme, notes }: { caption?: ReactNode; theme?: FigureProps["theme"]; /** The text under each step, in order, to replace the built-in wording. */ notes?: ReactNode[] }) {
   const [at, setAt] = useState(0);
   const fused = at === 1;
   const hbm = box(28, 46, 214, 338);
@@ -41,7 +41,7 @@ export function FusedSoftmax({ caption, theme }: { caption?: ReactNode; theme?: 
       height={420}
       theme={theme}
       caption={caption}
-      controls={<Steps steps={steps} at={at} onChange={setAt} name="Softmax implementation" />}
+      controls={<Steps steps={steps.map((s, i) => ({ ...s, note: notes?.[i] ?? s.note }))} at={at} onChange={setAt} name="Softmax implementation" />}
       alt={
         fused
           ? "Fused softmax: the input is read from HBM once, all five operations happen on the SM with intermediates in registers, and the output is written once. MN elements read and MN written."

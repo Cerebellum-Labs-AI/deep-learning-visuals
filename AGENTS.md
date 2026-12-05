@@ -64,7 +64,7 @@ another or leaves the frame. Add each new figure to the list in `playground/main
 
 1. Compose it from existing parts in `src/figures/<Name>.tsx`. If a part is missing, add the part first, in
    `src/parts`, general enough for the next figure too.
-2. Give it `caption` and `theme` props, and write an `alt` that says what the drawing shows, numbers included.
+2. Give it `caption` and `theme` props (and `notes` if it has steps, so a post can supply its own wording), and write an `alt` that says what the drawing shows, numbers included.
 3. Export it from `src/index.ts` and add it to the playground.
 
 ## Using it from a site

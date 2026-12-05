@@ -23,7 +23,7 @@ const steps: Step[] = [
 ];
 
 /** Why the mapping from thread to matrix element decides how many memory transactions a warp makes. */
-export function Coalescing({ caption, theme }: { caption?: ReactNode; theme?: FigureProps["theme"] }) {
+export function Coalescing({ caption, theme, notes }: { caption?: ReactNode; theme?: FigureProps["theme"]; /** The text under each step, in order, to replace the built-in wording. */ notes?: ReactNode[] }) {
   const [at, setAt] = useState(0);
   const naive = at === 0;
   const a = box(40, 58, 136, 136);
@@ -42,7 +42,7 @@ export function Coalescing({ caption, theme }: { caption?: ReactNode; theme?: Fi
       height={372}
       theme={theme}
       caption={caption}
-      controls={<Steps steps={steps} at={at} onChange={setAt} name="Thread mapping" />}
+      controls={<Steps steps={steps.map((s, i) => ({ ...s, note: notes?.[i] ?? s.note }))} at={at} onChange={setAt} name="Thread mapping" />}
       alt={
         naive
           ? "Naive mapping. The warp's threads read one column of A, elements that are a full row apart in memory, and a single element of B."

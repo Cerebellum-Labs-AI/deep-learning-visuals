@@ -16,7 +16,7 @@ const steps: Step[] = [
 ];
 
 /** What a kernel launch is made of: a grid of blocks, a block of warps, a warp of 32 threads. */
-export function KernelAnatomy({ caption, theme }: { caption?: ReactNode; theme?: FigureProps["theme"] }) {
+export function KernelAnatomy({ caption, theme, notes }: { caption?: ReactNode; theme?: FigureProps["theme"]; /** The text under each step, in order, to replace the built-in wording. */ notes?: ReactNode[] }) {
   const [at, setAt] = useState(0);
   const gridBox = box(28, 64, 168, 132);
   const picked = grid(gridBox, 4, 5, 6)[7];
@@ -31,7 +31,7 @@ export function KernelAnatomy({ caption, theme }: { caption?: ReactNode; theme?:
       height={330}
       theme={theme}
       caption={caption}
-      controls={<Steps steps={steps} at={at} onChange={setAt} name="Level of the kernel" />}
+      controls={<Steps steps={steps.map((s, i) => ({ ...s, note: notes?.[i] ?? s.note }))} at={at} onChange={setAt} name="Level of the kernel" />}
       alt="A kernel launch at four levels. A grid of thread blocks; one block enlarged, holding warps and backed by shared memory; one warp of 32 threads; and one thread with its own registers."
     >
       <LaunchGrid box={gridBox} rows={4} cols={5} detail="of blocks" active={(r, c) => at >= 1 && r === 1 && c === 2} />
