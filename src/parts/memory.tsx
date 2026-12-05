@@ -20,8 +20,8 @@ export function Hbm({ box: b, label = "HBM", detail, labelAt, faded, bold, seed,
   );
 }
 
-/** The L2 cache, shared by every SM. On Hopper it is two halves joined by a crossbar. */
-export function L2Cache({ box: b, label = "L2 cache", detail, labelAt, faded, bold, seed, halves = 2 }: PartProps & { halves?: 1 | 2 }) {
+/** The L2 cache, shared by every SM. `halves={2}` draws Hopper's two sections and the crossbar that joins them. */
+export function L2Cache({ box: b, label = "L2 cache", detail, labelAt, faded, bold, seed, halves = 1 }: PartProps & { halves?: 1 | 2 }) {
   const gap = halves === 2 ? Math.min(22, b.w * 0.12) : 0;
   const parts = cols(b, halves, gap);
   return (

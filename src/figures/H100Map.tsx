@@ -23,7 +23,7 @@ export function H100Map({ caption, theme }: { caption?: ReactNode; theme?: Figur
       alt="Diagram of an NVIDIA H100. 80 GB of HBM3 connects at 3.35 TB/s to a 50 MB L2 cache, which feeds 132 streaming multiprocessors. One streaming multiprocessor is enlarged: shared memory across the top, and four quadrants below it, each with a warp scheduler, a register file, CUDA cores and a tensor core. Each SM has 128 CUDA cores and 4 tensor cores. The L2 cache is managed by the hardware."
     >
       <Hbm box={hbm} label="HBM3" detail="80 GB" />
-      <L2Cache box={l2} detail="50 MB" />
+      <L2Cache box={l2} detail="50 MB" halves={1} />
       <SmArray box={sms} label="SMs" detail="132" active={(i) => i === picked} />
       <Flow from={edge(hbm, "right", 0.5, 8)} to={edge(l2, "left", 0.5, 8)} head="both" label="3.35 TB/s" />
       <Flow from={edge(l2, "right", 0.5, 8)} to={edge(sms, "left", 0.5, 10)} head="both" speed="fast" />
