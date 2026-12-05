@@ -3,9 +3,8 @@
 import { type ReactNode, useState } from "react";
 import { Player } from "../controls/Player";
 import { box } from "../layout";
-import { LaunchGrid } from "../parts/compute";
 import { Figure, type FigureProps } from "../sketch/Figure";
-import { Arrow, Code, Dim, Label } from "../sketch/primitives";
+import { Arrow, Code, Dim, Label, Rect } from "../sketch/primitives";
 
 // One forward pass of a decoder-only transformer (pre-norm, GPT style), one operation per row,
 // with the kind of kernel each one launches. Simplified: real stacks fuse some of these into one
@@ -74,7 +73,7 @@ export function NextToken({ caption, theme }: { caption?: ReactNode; theme?: Fig
             <rect x={16} y={y(i) - step / 2} width={540} height={step} fill={current ? "var(--dlv-ink-wash)" : "transparent"} />
             <Label at={{ x: 24, y: y(i) + 4 }} text={op.does} kind="label" size={11} tone={strong ? "ink" : "muted"} />
             <Arrow from={{ x: 290, y: y(i) }} to={{ x: 362, y: y(i) }} tone="brown" weight={strong ? 1.5 : 0.9} flow={current ? "fast" : undefined} seed={i} />
-            <LaunchGrid box={box(372, y(i) - 6, 104, 12)} rows={1} cols={8} label={null} active={op.heavy ? () => true : undefined} seed={i} />
+            <Rect box={box(372, y(i) - 6, 104, 12)} tone="brown" weight={1} fill={op.heavy ? "wash" : "none"} hatch={op.heavy} seed={i} />
             <Label at={{ x: 488, y: y(i) + 4 }} text={op.kernel} kind="num" tone={op.heavy ? "brown" : "muted"} />
           </g>
         );
