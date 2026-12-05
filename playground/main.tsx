@@ -10,6 +10,7 @@ const figures: [string, ReactNode][] = [
   ["H100Map", <V.H100Map />],
   ["MemoryLadder", <V.MemoryLadder />],
   ["VectorAdd", <V.VectorAdd />],
+  ["NextToken", <V.NextToken />],
   ["KernelAnatomy", <V.KernelAnatomy />],
   ["Coalescing", <V.Coalescing />],
   ["MatmulTiling", <V.MatmulTiling />],
