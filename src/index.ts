@@ -1,0 +1,22 @@
+// deep-learning-visuals: composable, slightly hand-drawn diagrams. See AGENTS.md for how the
+// layers fit together and how to add to them.
+
+export * from "./layout";
+export * from "./theme";
+export { hash, rng } from "./sketch/rng";
+export * from "./sketch/primitives";
+export { Figure, type FigureProps } from "./sketch/Figure";
+export { Steps, type Step } from "./controls/Steps";
+
+export { PartLabel, type PartProps } from "./parts/part";
+export { Cells, type CellMark, type CellsProps } from "./parts/Cells";
+export { Hbm, L2Cache, Registers, SharedMemory, Store } from "./parts/memory";
+export { LaunchGrid, Sm, SmArray, TensorCore, ThreadBlock, Threads, Warp, WarpScheduler } from "./parts/compute";
+export { Flow, Matrix } from "./parts/data";
+
+export { H100Map } from "./figures/H100Map";
+export { MemoryLadder } from "./figures/MemoryLadder";
+export { KernelAnatomy } from "./figures/KernelAnatomy";
+export { Coalescing } from "./figures/Coalescing";
+export { MatmulTiling } from "./figures/MatmulTiling";
+export { FusedSoftmax } from "./figures/FusedSoftmax";
