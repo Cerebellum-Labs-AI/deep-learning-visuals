@@ -7,6 +7,7 @@ export { hash, rng } from "./sketch/rng";
 export * from "./sketch/primitives";
 export { Figure, type FigureProps } from "./sketch/Figure";
 export { Steps, type Step } from "./controls/Steps";
+export { Player } from "./controls/Player";
 
 export { PartLabel, type PartProps } from "./parts/part";
 export { Cells, type CellMark, type CellsProps } from "./parts/Cells";

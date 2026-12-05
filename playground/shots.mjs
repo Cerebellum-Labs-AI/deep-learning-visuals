@@ -20,7 +20,16 @@ for (const theme of ["dark", "light"]) {
   for (const el of await page.locator("[data-figure]").all()) {
     const name = await el.getAttribute("data-figure");
     if (want.length && !want.includes(name)) continue;
-    const buttons = await el.locator(".dlv-btn").all();
+    const player = (await el.locator(".dlv-btn", { hasText: "Play" }).count()) > 0;
+    const buttons = player ? [] : await el.locator(".dlv-btn").all();
+    if (player) {
+      // a sequence: one picture of the whole, one part-way through
+      await el.locator(".dlv-btn", { hasText: "Start over" }).click();
+      for (let n = 0; n < 4; n++) await el.locator(".dlv-btn", { hasText: "Next" }).click();
+      await page.waitForTimeout(450);
+      await el.locator(".dlv").screenshot({ path: new URL(`./shots/${name}-stepping-${theme}.png`, import.meta.url).pathname });
+      continue;
+    }
     if (!buttons.length) await el.locator(".dlv").screenshot({ path: new URL(`./shots/${name}-${theme}.png`, import.meta.url).pathname });
     for (let i = 0; i < buttons.length; i++) {
       await buttons[i].click();
