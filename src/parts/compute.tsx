@@ -129,6 +129,8 @@ export function WarpScheduler({ box: b, label = "Warp scheduler", detail, labelA
   );
 }
 
+export type SmPiece = "shared" | "registers" | "cores" | "tensor" | "scheduler";
+
 export type SmProps = PartProps & {
   /** Quadrants drawn. Hopper has four, each with its own scheduler, registers, CUDA cores and tensor core. */
   quadrants?: number;
@@ -136,8 +138,8 @@ export type SmProps = PartProps & {
   annotate?: boolean;
   /** A size or note for the shared memory, shown when annotated. */
   sharedDetail?: ReactNode;
-  /** Fade back everything but one kind of piece. */
-  focus?: "shared" | "registers" | "cores" | "tensor" | "scheduler";
+  /** Fade back everything but these pieces. */
+  focus?: SmPiece | SmPiece[];
 };
 
 /** A streaming multiprocessor: shared memory on top, and under it the quadrants that run warps. */
@@ -145,7 +147,7 @@ export function Sm({ box: b, label = "Streaming multiprocessor", detail, labelAt
   const inner = inset(b, annotate ? [26, 10, 10, 10] : 10);
   const [shared, rest] = rows(inner, [1, 2.6], 12);
   const quads = cols(rest, quadrants, 10);
-  const off = (k: SmProps["focus"]) => focus !== undefined && focus !== k;
+  const off = (k: SmPiece) => focus !== undefined && !(Array.isArray(focus) ? focus : [focus]).includes(k);
   return (
     <g opacity={fade(faded)} className="dlv-fade">
       <Rect box={b} tone="ink" fill="paper" bold={bold} seed={seed} />
