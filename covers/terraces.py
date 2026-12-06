@@ -30,13 +30,10 @@ def edge(i):  # the upper edge of terrace i; they bow around the hill and open o
     return lambda x: y + amp * math.sin(x / W * 4.4 + 0.9 + i * 0.2) + amp * 0.5 * math.sin(x / W * 9.5 + i * 1.1)
 
 def planter(x, y, s, shirt):
-    o.append(f'<ellipse cx="{x:.1f}" cy="{y + s * 0.62:.1f}" rx="{s * 0.95:.1f}" ry="{s * 0.16:.1f}" fill="none" stroke="#ffffff" stroke-width="{s * 0.07:.1f}" opacity="0.7"/>')
-    for dx in (-0.22, 0.2):
-        o.append(f'<path d="M{x + dx * s:.1f},{y + s * 0.1:.1f} L{x + dx * s:.1f},{y + s * 0.6:.1f}" stroke="{WALL}" stroke-width="{s * 0.13:.1f}" stroke-linecap="round"/>')
-    o.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{s * 0.5:.1f}" ry="{s * 0.34:.1f}" fill="{shirt}"/>')
-    o.append(f'<path d="M{x - s * 0.5:.1f},{y:.1f} L{x - s * 0.86:.1f},{y + s * 0.5:.1f}" stroke="{shirt}" stroke-width="{s * 0.15:.1f}" stroke-linecap="round"/>')
-    hx, hy = x - s * 0.42, y - s * 0.3
-    o.append(f'<path d="M{hx - s * 0.72:.1f},{hy + s * 0.2:.1f} L{hx:.1f},{hy - s * 0.42:.1f} L{hx + s * 0.72:.1f},{hy + s * 0.2:.1f} Q{hx:.1f},{hy + s * 0.42:.1f} {hx - s * 0.72:.1f},{hy + s * 0.2:.1f}Z" fill="{HAT}" stroke="{HATLINE}" stroke-width="{s * 0.07:.1f}" stroke-linejoin="round"/>')
+    # small and plain: a hat, a dark shape under it, a ripple
+    o.append(f'<ellipse cx="{x:.1f}" cy="{y + s * 0.5:.1f}" rx="{s * 0.8:.1f}" ry="{s * 0.13:.1f}" fill="none" stroke="#ffffff" stroke-width="{max(1, s * 0.07):.1f}" opacity="0.7"/>')
+    o.append(f'<path d="M{x - s * 0.3:.1f},{y - s * 0.1:.1f} Q{x:.1f},{y - s * 0.2:.1f} {x + s * 0.3:.1f},{y - s * 0.1:.1f} L{x + s * 0.22:.1f},{y + s * 0.5:.1f} H{x - s * 0.22:.1f}Z" fill="{NEAR}"/>')
+    o.append(f'<path d="M{x - s * 0.62:.1f},{y - s * 0.08:.1f} L{x:.1f},{y - s * 0.6:.1f} L{x + s * 0.62:.1f},{y - s * 0.08:.1f} Q{x:.1f},{y + s * 0.1:.1f} {x - s * 0.62:.1f},{y - s * 0.08:.1f}Z" fill="{HAT}" stroke="{HATLINE}" stroke-width="{max(1, s * 0.07):.1f}" stroke-linejoin="round"/>')
 
 for i in range(N):
     up, dn = edge(i), edge(i + 1)
@@ -62,7 +59,7 @@ for i in range(N):
     o.append(f'<path d="M' + " L".join(f"{x:.1f},{y - max(3, depth * 0.09) * 0.75:.1f}" for x, y in b) + f'" fill="none" stroke="{SHOOT}" stroke-width="{max(1.5, depth * 0.035):.1f}"/>')
     if depth > H * 0.035:
         fd = dn(front) - up(front)
-        people.append((front + step * 0.6, up(front) + fd * 0.42, min(fd * 0.5, H * 0.085), SHIRT[i % len(SHIRT)]))
+        people.append((front + step * 0.6, up(front) + fd * 0.42, min(fd * 0.34, H * 0.045), SHIRT[i % len(SHIRT)]))
 
 for q in people:
     planter(*q)
