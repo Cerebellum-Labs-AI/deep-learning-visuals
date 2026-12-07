@@ -1,7 +1,7 @@
 import { type Box, inset } from "../layout";
 import { Label, Rect } from "../sketch/primitives";
 import type { Tone } from "../theme";
-import { type Axis, format, Legend, type Ref, RefLine, resolve, scale, XAxis, YAxis } from "./frame";
+import { type Axis, format, Legend, type Ref, refItems, RefLine, resolve, scale, XAxis, YAxis } from "./frame";
 
 export type BarSeries = {
   /** Shown in the legend. Leave it out for a chart with one series. */
@@ -35,7 +35,7 @@ export type BarChartProps = {
 export function BarChart({ box: b, categories, series, tones, hatched, y: yAxis, refs = [], values = true, seed }: BarChartProps) {
   const named = series.filter((s) => s.name);
   const labelLines = Math.max(...categories.map((c) => (Array.isArray(c) ? c.length : 1)));
-  const plot = inset(b, [named.length ? 30 : 14, 6, labelLines * 14 + 10, yAxis?.label ? 58 : 44]);
+  const plot = inset(b, [named.length || refs.some((r) => r.label) ? 30 : 14, 6, labelLines * 14 + 10, yAxis?.label ? 58 : 44]);
   const all = series.flatMap((s) => s.values.filter((v): v is number => v !== null)).concat(refs.map((r) => r.value));
   const axis = resolve(yAxis, all, true);
   const y = scale(axis.min, axis.max, plot.y + plot.h, plot.y);
@@ -48,7 +48,7 @@ export function BarChart({ box: b, categories, series, tones, hatched, y: yAxis,
     <g>
       <YAxis plot={plot} axis={axis} y={y} />
       {refs.map((r, i) => (
-        <RefLine key={i} plot={plot} at={y(r.value)} item={r} unit={axis.unit ?? ""} />
+        <RefLine key={i} plot={plot} at={y(r.value)} item={r} />
       ))}
       {categories.map((cat, c) => {
         const x0 = plot.x + band * c + (band - groupW) / 2;
@@ -73,7 +73,7 @@ export function BarChart({ box: b, categories, series, tones, hatched, y: yAxis,
         );
       })}
       <XAxis plot={plot} />
-      <Legend at={{ x: plot.x + 4, y: b.y + 12 }} items={named.map((s) => ({ name: s.name!, tone: s.tone, hatch: s.hatch, mark: "bar" as const }))} />
+      <Legend at={{ x: plot.x + 4, y: b.y + 12 }} items={[...named.map((s) => ({ name: s.name!, tone: s.tone, hatch: s.hatch, mark: "bar" as const })), ...refItems(refs, axis.unit)]} />
     </g>
   );
 }

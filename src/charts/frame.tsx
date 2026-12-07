@@ -109,15 +109,13 @@ export function XAxis({ plot, axis, x }: { plot: Box; axis?: ReturnType<typeof r
   );
 }
 
-export function RefLine({ plot, at, item, unit }: { plot: Box; at: number; item: Ref; unit?: string }) {
-  const tone = item.tone ?? "muted";
-  return (
-    <g>
-      <Line from={{ x: plot.x + 2, y: at }} to={{ x: plot.x + plot.w, y: at }} tone={tone} weight={1.3} dashed={item.dashed ?? true} wobble={0.6} />
-      {item.label && <Label at={{ x: plot.x + plot.w - 2, y: at - 6 }} text={`${item.label}${unit === undefined ? "" : ` ${format(item.value, { unit })}`}`} kind="num" tone={tone} anchor="end" />}
-    </g>
-  );
+/** The line only. Its name and value go in the legend (see refItems), where no bar or line can cover them. */
+export function RefLine({ plot, at, item }: { plot: Box; at: number; item: Ref }) {
+  return <Line from={{ x: plot.x + 2, y: at }} to={{ x: plot.x + plot.w, y: at }} tone={item.tone ?? "muted"} weight={1.3} dashed={item.dashed ?? true} wobble={0.6} />;
 }
+
+export const refItems = (refs: Ref[], unit?: string): LegendItem[] =>
+  refs.filter((r) => r.label).map((r) => ({ name: `${r.label}: ${format(r.value, { unit })}`, tone: r.tone ?? "muted", mark: r.dashed === false ? ("line" as const) : ("dashed" as const) }));
 
 /** A row of swatches and names. Returns nothing when there is nothing to tell apart. */
 export function Legend({ at, items }: { at: Point; items: LegendItem[] }): ReactNode {

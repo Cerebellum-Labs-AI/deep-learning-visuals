@@ -1,7 +1,7 @@
 import { type Box, inset } from "../layout";
 import { Callout, Dot, Label, Polyline } from "../sketch/primitives";
 import type { Tone } from "../theme";
-import { type Axis, format, Legend, type Note, type Ref, RefLine, resolve, scale, XAxis, YAxis } from "./frame";
+import { type Axis, format, Legend, type Note, type Ref, refItems, RefLine, resolve, scale, XAxis, YAxis } from "./frame";
 
 export type LineSeries = {
   name?: string;
@@ -31,7 +31,7 @@ export type LineChartProps = {
 /** Lines through points, on two number axes. */
 export function LineChart({ box: b, series, x: xAxis, y: yAxis, refs = [], notes = [], seed }: LineChartProps) {
   const named = series.filter((s) => s.name);
-  const plot = inset(b, [named.length ? 30 : 14, 14, xAxis?.label ? 44 : 26, yAxis?.label ? 58 : 44]);
+  const plot = inset(b, [named.length || refs.some((r) => r.label) ? 30 : 14, 14, xAxis?.label ? 44 : 26, yAxis?.label ? 58 : 44]);
   const pts = series.flatMap((s) => s.points.filter((p): p is [number, number] => p !== null));
   const ax = resolve(xAxis, pts.map((p) => p[0]), false);
   const ay = resolve(yAxis, pts.map((p) => p[1]).concat(refs.map((r) => r.value)), true);
@@ -42,7 +42,7 @@ export function LineChart({ box: b, series, x: xAxis, y: yAxis, refs = [], notes
       <YAxis plot={plot} axis={ay} y={y} />
       <XAxis plot={plot} axis={ax} x={x} />
       {refs.map((r, i) => (
-        <RefLine key={i} plot={plot} at={y(r.value)} item={r} unit={ay.unit ?? ""} />
+        <RefLine key={i} plot={plot} at={y(r.value)} item={r} />
       ))}
       {series.map((s, i) => {
         const tone = s.tone ?? "ink";
@@ -67,7 +67,7 @@ export function LineChart({ box: b, series, x: xAxis, y: yAxis, refs = [], notes
         return (
           <g key={i}>
             {real.map(([px, py], k) =>
-              labelled(k) ? <Label key={k} at={{ x: x(px) + (k === 0 && x(px) - plot.x < 16 ? 7 : 0), y: y(py) + (s.labelsBelow ? 18 : -10) }} text={format(py, { unit: ay.unit, digits: ay.digits })} kind="num" size={11} tone={tone} anchor={k === 0 && x(px) - plot.x < 16 ? "start" : "middle"} halo /> : null,
+              labelled(k) ? <Label key={k} at={{ x: x(px) + (k === 0 && x(px) - plot.x < 16 ? 7 : 0), y: y(py) + (s.labelsBelow || (k === 0 && x(px) - plot.x < 16) ? 18 : -10) }} text={format(py, { unit: ay.unit, digits: ay.digits })} kind="num" size={11} tone={tone} anchor={k === 0 && x(px) - plot.x < 16 ? "start" : "middle"} halo /> : null,
             )}
           </g>
         );
@@ -79,7 +79,7 @@ export function LineChart({ box: b, series, x: xAxis, y: yAxis, refs = [], notes
           <Label key={i} at={{ x: x(nt.at[0]), y: y(nt.at[1]) }} text={nt.text} kind="note" tone={nt.tone} anchor={nt.anchor} />
         ),
       )}
-      <Legend at={{ x: plot.x + 4, y: b.y + 12 }} items={named.map((s) => ({ name: s.name!, tone: s.tone, mark: s.dashed ? ("dashed" as const) : ("line" as const) }))} />
+      <Legend at={{ x: plot.x + 4, y: b.y + 12 }} items={[...named.map((s) => ({ name: s.name!, tone: s.tone, mark: s.dashed ? ("dashed" as const) : ("line" as const) })), ...refItems(refs, ay.unit)]} />
     </g>
   );
 }
