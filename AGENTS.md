@@ -6,12 +6,13 @@ add the ones it lacks.
 
 ## How it is built
 
-Three layers. Each only uses the ones above it.
+Four layers. Each only uses the ones above it.
 
 | Layer | Folder | What is in it |
 |---|---|---|
-| Marks | `src/sketch` | `Figure`, `Line`, `Rect`, `Hatch`, `Arrow`, `Label`, `Code`, `Dim`, `Callout`. The drawn look lives here and nowhere else. |
+| Marks | `src/sketch` | `Figure`, `Line`, `Polyline`, `Rect`, `Dot`, `Hatch`, `Arrow`, `Label`, `Code`, `Dim`, `Callout`. The drawn look lives here and nowhere else. |
 | Parts | `src/parts` | One real thing each: `Hbm`, `L2Cache`, `SharedMemory`, `Registers`, `TensorCore`, `CudaCores`, `Sm`, `Warp`, `ThreadBlock`, `Matrix`, `Flow`, and so on. |
+| Charts | `src/charts` | Data, not things: `BarChart`, `LineChart`, `Table`, and the same as finished figures, `BarFigure`, `LineFigure`, `TableFigure`. |
 | Figures | `src/figures` | A finished drawing for a post, composed from parts: `H100Map`, `MatmulTiling`, `FusedSoftmax`. |
 
 `src/layout.ts` has the box arithmetic (`box`, `inset`, `rows`, `cols`, `grid`, `edge`) and `src/theme.ts` the palette.
@@ -27,6 +28,21 @@ Everything public is exported from `src/index.ts`.
   client components (`"use client"` on the first line).
 - A part that contains other parts (`Sm` holds `SharedMemory`, `Registers`, `TensorCore`) builds them from the
   exported parts, so the pieces look the same alone and together.
+
+## Charts
+
+- A chart is a part: `BarChart`, `LineChart` and `Table` take a `box`, so they sit beside other parts in a drawing.
+  `BarFigure`, `LineFigure` and `TableFigure` wrap one chart in its own sheet with a title and caption; a post
+  passes its data as props and nothing else.
+- The post owns the data. Chart components hold no numbers of their own.
+- Colour is a prop: every series, bar, reference line and highlighted row takes a `tone` (`ink`, `muted`, `green`,
+  `brown`). Ink is the default, so a chart is black and white until a tone is asked for. The actual colours are the
+  `--dlv-*` variables, which a site can override.
+- In a chart a tone names a series, not memory or compute. Keep one tone for one thing through a whole post (the
+  trained model is always green, say), and use `hatch` and `dashed` before reaching for a second tone.
+- Bars start at zero. Axes say their unit. Write the value on the bar when there are few enough to read.
+- Text in a chart does not wrap: pass an array for a label or table cell of several lines.
+- If the `alt` is left out it is written from the title and the data, numbers included.
 
 ## Style
 

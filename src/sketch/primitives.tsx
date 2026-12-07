@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Box, Point } from "../layout";
 import { stroke, wash, type Tone } from "../theme";
-import { curvePath, hatchPath, linePath, rectPath } from "./path";
+import { circlePath, curvePath, hatchPath, linePath, polyPath, rectPath } from "./path";
 import { hash, rng } from "./rng";
 
 // The marks every part is drawn with. They render plain SVG and hold no state, so they work
@@ -29,6 +29,28 @@ export function Line({ from, to, tone = "ink", weight = 1.3, opacity, seed, dash
       opacity={opacity}
     />
   );
+}
+
+/** One stroke through several points, for a curve on a chart or a path that turns corners. */
+export function Polyline({ points, tone = "ink", weight = 1.6, opacity, seed, dashed, wobble = 1, className }: Common & { points: Point[]; dashed?: boolean; wobble?: number }) {
+  if (points.length < 2) return null;
+  const r = rng(hash(points[0].x, points[0].y, points[points.length - 1].x, points[points.length - 1].y, points.length, seed));
+  return (
+    <path
+      className={`dlv-s ${className ?? ""}`}
+      d={polyPath(points.map((p) => [p.x, p.y]), r, wobble)}
+      stroke={stroke[tone]}
+      strokeWidth={weight}
+      strokeDasharray={dashed ? "5 5" : undefined}
+      opacity={opacity}
+    />
+  );
+}
+
+/** A small drawn circle: a point on a chart. "paper" leaves it open, "solid" fills it in its tone. */
+export function Dot({ at, radius = 3.4, tone = "ink", weight = 1.4, opacity, seed, fill = "paper" }: Common & { at: Point; radius?: number; fill?: "paper" | "solid" | "none" }) {
+  const r = rng(hash(at.x, at.y, radius, seed));
+  return <path className="dlv-s" d={circlePath(at.x, at.y, radius, r)} stroke={stroke[tone]} strokeWidth={weight} opacity={opacity} style={{ fill: fill === "paper" ? "var(--dlv-paper)" : fill === "solid" ? stroke[tone] : "none" }} />;
 }
 
 export type Fill = "none" | "paper" | "wash";
@@ -128,9 +150,11 @@ export type LabelProps = {
   opacity?: number;
   /** Rotate around `at`, in degrees. */
   rotate?: number;
+  /** Outline the text in the paper colour, so it stays readable over lines. */
+  halo?: boolean;
 };
 
-export function Label({ at, text, kind = "label", tone = "ink", anchor = "start", size, opacity, rotate }: LabelProps) {
+export function Label({ at, text, kind = "label", tone = "ink", anchor = "start", size, opacity, rotate, halo }: LabelProps) {
   const k = kinds[kind];
   const fs = size ?? k.size;
   const lines = Array.isArray(text) ? text : [text];
@@ -145,7 +169,7 @@ export function Label({ at, text, kind = "label", tone = "ink", anchor = "start"
       letterSpacing={k.spacing}
       opacity={opacity}
       transform={rotate ? `rotate(${rotate} ${at.x} ${at.y})` : undefined}
-      style={{ fill: stroke[tone] }}
+      style={halo ? { fill: stroke[tone], stroke: "var(--dlv-paper)", strokeWidth: 4, strokeLinejoin: "round", paintOrder: "stroke" } : { fill: stroke[tone] }}
     >
       {lines.map((line, i) => (
         <tspan key={i} x={at.x} dy={i === 0 ? 0 : fs * 1.25}>

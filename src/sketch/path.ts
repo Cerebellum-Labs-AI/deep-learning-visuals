@@ -85,3 +85,46 @@ export function curvePath(x1: number, y1: number, x2: number, y2: number, bend: 
   const my = (y1 + y2) / 2 + (dx / len) * bend * 2 + spread(r) * wobble;
   return `M${n(x1)} ${n(y1)}Q${n(mx)} ${n(my)} ${n(x2)} ${n(y2)}`;
 }
+
+/** One continuous stroke through several points: each corner is nudged once, each span bows a little. */
+export function polyPath(points: [number, number][], r: Rng, wobble = 1): string {
+  if (points.length < 2) return "";
+  const pts = points.map(([x, y]) => [x + spread(r) * wobble * 0.4, y + spread(r) * wobble * 0.4] as const);
+  let d = `M${n(pts[0][0])} ${n(pts[0][1])}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x1, y1] = pts[i - 1];
+    const [x2, y2] = pts[i];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const j = wobble * Math.min(1.2, 0.2 + len * 0.006);
+    const b1 = spread(r) * j;
+    const b2 = spread(r) * j;
+    d += `C${n(x1 + dx * 0.33 - (dy / len) * b1)} ${n(y1 + dy * 0.33 + (dx / len) * b1)} ${n(x1 + dx * 0.67 - (dy / len) * b2)} ${n(y1 + dy * 0.67 + (dx / len) * b2)} ${n(x2)} ${n(y2)}`;
+  }
+  return d;
+}
+
+/** A circle drawn in one go: not quite round, and the ends overlap a little. */
+export function circlePath(cx: number, cy: number, radius: number, r: Rng, wobble = 1): string {
+  const steps = 4;
+  const start = r() * Math.PI * 2;
+  const k = 0.5523 * radius;
+  const at = (a: number, rad: number) => [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad] as const;
+  const j = () => 1 + spread(r) * 0.07 * wobble;
+  let a = start;
+  let [px, py] = at(a, radius * j());
+  let d = `M${n(px)} ${n(py)}`;
+  for (let i = 0; i <= steps; i++) {
+    // a fifth arc, shorter, closes the gap past the start
+    const sweep = i < steps ? Math.PI / 2 : 0.35;
+    const b = a + sweep;
+    const [qx, qy] = at(b, radius * j());
+    const f = sweep / (Math.PI / 2);
+    d += `C${n(px - Math.sin(a) * k * f)} ${n(py + Math.cos(a) * k * f)} ${n(qx + Math.sin(b) * k * f)} ${n(qy - Math.cos(b) * k * f)} ${n(qx)} ${n(qy)}`;
+    a = b;
+    px = qx;
+    py = qy;
+  }
+  return d;
+}

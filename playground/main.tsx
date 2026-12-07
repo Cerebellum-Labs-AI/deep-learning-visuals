@@ -2,6 +2,7 @@ import { type ReactNode, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import * as V from "../src";
 import { Composed } from "./Composed";
+import { charts } from "./Charts";
 
 // Every figure in the library on one page, in both themes. `npm run dev` serves it; `npm run shots`
 // saves a picture of each to playground/shots. Add new figures to the list.
@@ -16,6 +17,7 @@ const figures: [string, ReactNode][] = [
   ["MatmulTiling", <V.MatmulTiling />],
   ["FusedSoftmax", <V.FusedSoftmax />],
   ["Composed", <Composed />],
+  ...charts,
 ];
 
 function App() {

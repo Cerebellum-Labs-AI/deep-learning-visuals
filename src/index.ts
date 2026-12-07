@@ -16,6 +16,13 @@ export type { SmPiece, SmProps } from "./parts/compute";
 export { CudaCores, LaunchGrid, Sm, SmArray, TensorCore, ThreadBlock, Threads, Warp, WarpScheduler } from "./parts/compute";
 export { Flow, Matrix } from "./parts/data";
 
+export type { Axis, LegendItem, Note, Ref } from "./charts/frame";
+export { Legend, niceTicks } from "./charts/frame";
+export { BarChart, type BarChartProps, type BarSeries } from "./charts/BarChart";
+export { LineChart, type LineChartProps, type LineSeries } from "./charts/LineChart";
+export { Table, tableHeight, type Cell, type Column, type TableProps } from "./charts/Table";
+export { BarFigure, LineFigure, TableFigure } from "./charts/figures";
+
 export { NextToken } from "./figures/NextToken";
 export { VectorAdd } from "./figures/VectorAdd";
 export { H100Map } from "./figures/H100Map";
