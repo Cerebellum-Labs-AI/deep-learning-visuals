@@ -15,6 +15,7 @@ export { Hbm, L2Cache, Registers, SharedMemory, Store } from "./parts/memory";
 export type { SmPiece, SmProps } from "./parts/compute";
 export { CudaCores, LaunchGrid, Sm, SmArray, TensorCore, ThreadBlock, Threads, Warp, WarpScheduler } from "./parts/compute";
 export { Flow, Matrix } from "./parts/data";
+export { Timeline, TokenRow, type Arrival, type TimelineProps, type Token } from "./parts/tokens";
 
 export type { Axis, LegendItem, Note, Ref } from "./charts/frame";
 export { Legend, niceTicks } from "./charts/frame";
@@ -31,3 +32,5 @@ export { KernelAnatomy } from "./figures/KernelAnatomy";
 export { Coalescing } from "./figures/Coalescing";
 export { MatmulTiling } from "./figures/MatmulTiling";
 export { FusedSoftmax } from "./figures/FusedSoftmax";
+export { SpeculativeDecoding, type SpecPass } from "./figures/SpeculativeDecoding";
+export { StreamTargets } from "./figures/StreamTargets";

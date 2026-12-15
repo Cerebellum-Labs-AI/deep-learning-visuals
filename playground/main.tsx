@@ -16,6 +16,8 @@ const figures: [string, ReactNode][] = [
   ["Coalescing", <V.Coalescing />],
   ["MatmulTiling", <V.MatmulTiling />],
   ["FusedSoftmax", <V.FusedSoftmax />],
+  ["SpeculativeDecoding", <V.SpeculativeDecoding />],
+  ["StreamTargets", <V.StreamTargets />],
   ["Composed", <Composed />],
   ...charts,
 ];
