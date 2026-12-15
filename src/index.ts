@@ -34,3 +34,5 @@ export { MatmulTiling } from "./figures/MatmulTiling";
 export { FusedSoftmax } from "./figures/FusedSoftmax";
 export { SpeculativeDecoding, type SpecPass } from "./figures/SpeculativeDecoding";
 export { StreamTargets } from "./figures/StreamTargets";
+export { Precision, type BitFormat } from "./figures/Precision";
+export { PrefixCache } from "./figures/PrefixCache";

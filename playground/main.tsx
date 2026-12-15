@@ -18,6 +18,8 @@ const figures: [string, ReactNode][] = [
   ["FusedSoftmax", <V.FusedSoftmax />],
   ["SpeculativeDecoding", <V.SpeculativeDecoding />],
   ["StreamTargets", <V.StreamTargets />],
+  ["Precision", <V.Precision />],
+  ["PrefixCache", <V.PrefixCache />],
   ["Composed", <Composed />],
   ...charts,
 ];
